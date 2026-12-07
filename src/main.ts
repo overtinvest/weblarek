@@ -1,1 +1,99 @@
 import './scss/styles.scss';
+
+import { apiProducts } from './utils/data';
+import { API_URL } from './utils/constants';
+import { Api } from './components/base/Api';
+import { Products } from './components/models/Products';
+import { Basket } from './components/models/Basket';
+import { Buyer } from './components/models/Buyer';
+import { AppApi } from './components/communications/AppApi';
+
+// Тестовые данные покупателя для проверки модели
+const testEmail = 'test@test.ru';
+const testPhone = '+71234567890';
+const testAddress = 'Москва, Тверская 1';
+
+/* Проверка модели каталога товаров */
+
+const products = new Products();
+
+products.setItems(apiProducts.items);
+console.log('Модель каталога: массив товаров:', products.getItems());
+
+console.log(
+    'Модель каталога: поиск товара по id:',
+    products.getProduct(apiProducts.items[0].id)
+);
+
+products.setSelected(apiProducts.items[0]);
+console.log('Модель каталога: выбранный товар:', products.getSelected());
+
+/* Проверка модели корзины */
+
+const basket = new Basket();
+
+basket.add(apiProducts.items[0]);
+basket.add(apiProducts.items[1]);
+console.log('Модель корзины: товары после добавления:', basket.getItems());
+
+console.log('Модель корзины: количество товаров:', basket.getCount());
+console.log('Модель корзины: суммарная стоимость:', basket.getTotal());
+console.log(
+    'Модель корзины: наличие добавленного товара:',
+    basket.has(apiProducts.items[0].id)
+);
+console.log(
+    'Модель корзины: наличие товара, которого нет в корзине:',
+    basket.has(apiProducts.items[3].id)
+);
+
+basket.add(apiProducts.items[2]); // товар без цены (price: null)
+console.log(
+    'Модель корзины: суммарная стоимость с товаром без цены:',
+    basket.getTotal()
+);
+
+basket.remove(apiProducts.items[0].id);
+console.log('Модель корзины: товары после удаления:', basket.getItems());
+
+basket.clear();
+console.log('Модель корзины: товары после очистки:', basket.getItems());
+
+/* Проверка модели покупателя */
+
+const buyer = new Buyer();
+
+buyer.save({ payment: 'card', address: testAddress });
+console.log(
+    'Модель покупателя: данные после частичного сохранения:',
+    buyer.getData()
+);
+
+buyer.save({ email: testEmail, phone: testPhone });
+console.log('Модель покупателя: все данные:', buyer.getData());
+console.log(
+    'Модель покупателя: ошибки валидации заполненных данных:',
+    buyer.validate()
+);
+
+buyer.clear();
+console.log('Модель покупателя: данные после очистки:', buyer.getData());
+console.log(
+    'Модель покупателя: ошибки валидации пустых данных:',
+    buyer.validate()
+);
+
+/* Подключение к серверу: получение каталога и сохранение в модель */
+
+const api = new Api(API_URL);
+const larekApi = new AppApi(api);
+
+larekApi
+    .getProducts()
+    .then((response) => {
+        products.setItems(response.items);
+        console.log('Сервер: каталог сохранён в модель:', products.getItems());
+    })
+    .catch((error) => {
+        console.error('Сервер: ошибка получения каталога:', error);
+    });
