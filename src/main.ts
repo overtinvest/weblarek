@@ -15,18 +15,18 @@ const testAddress = 'Москва, Тверская 1';
 
 /* Проверка модели каталога товаров */
 
-const products = new Products();
+const productsModel = new Products();
 
-products.setItems(apiProducts.items);
-console.log('Модель каталога: массив товаров:', products.getItems());
+productsModel.setItems(apiProducts.items);
+console.log('Модель каталога: массив товаров:', productsModel.getItems());
 
 console.log(
     'Модель каталога: поиск товара по id:',
-    products.getProduct(apiProducts.items[0].id)
+    productsModel.getProduct(apiProducts.items[0].id)
 );
 
-products.setSelected(apiProducts.items[0]);
-console.log('Модель каталога: выбранный товар:', products.getSelected());
+productsModel.setSelected(apiProducts.items[0]);
+console.log('Модель каталога: выбранный товар:', productsModel.getSelected());
 
 /* Проверка модели корзины */
 
@@ -91,8 +91,8 @@ const larekApi = new AppApi(api);
 larekApi
     .getProducts()
     .then((response) => {
-        products.setItems(response.items);
-        console.log('Сервер: каталог сохранён в модель:', products.getItems());
+        productsModel.setItems(response.items);
+        console.log('Сервер: каталог сохранён в модель:', productsModel.getItems());
     })
     .catch((error) => {
         console.error('Сервер: ошибка получения каталога:', error);
