@@ -15,6 +15,9 @@ const testAddress = 'Москва, Тверская 1';
 
 /* Проверка модели каталога товаров */
 
+// Товары для проверок моделей (порядок задан в apiProducts)
+const [hourProduct, hexProduct, timerProduct, frameworkProduct] = apiProducts.items;
+
 const productsModel = new Products();
 
 productsModel.setItems(apiProducts.items);
@@ -22,38 +25,38 @@ console.log('Модель каталога: массив товаров:', produ
 
 console.log(
     'Модель каталога: поиск товара по id:',
-    productsModel.getProduct(apiProducts.items[0].id)
+    productsModel.getProduct(hourProduct.id)
 );
 
-productsModel.setSelected(apiProducts.items[0]);
+productsModel.setSelected(hourProduct);
 console.log('Модель каталога: выбранный товар:', productsModel.getSelected());
 
 /* Проверка модели корзины */
 
 const basket = new Basket();
 
-basket.add(apiProducts.items[0]);
-basket.add(apiProducts.items[1]);
+basket.add(hourProduct);
+basket.add(hexProduct);
 console.log('Модель корзины: товары после добавления:', basket.getItems());
 
 console.log('Модель корзины: количество товаров:', basket.getCount());
 console.log('Модель корзины: суммарная стоимость:', basket.getTotal());
 console.log(
     'Модель корзины: наличие добавленного товара:',
-    basket.has(apiProducts.items[0].id)
+    basket.has(hourProduct.id)
 );
 console.log(
     'Модель корзины: наличие товара, которого нет в корзине:',
-    basket.has(apiProducts.items[3].id)
+    basket.has(frameworkProduct.id)
 );
 
-basket.add(apiProducts.items[2]); // товар без цены (price: null)
+basket.add(timerProduct); // товар без цены (price: null)
 console.log(
     'Модель корзины: суммарная стоимость с товаром без цены:',
     basket.getTotal()
 );
 
-basket.remove(apiProducts.items[0].id);
+basket.remove(hourProduct.id);
 console.log('Модель корзины: товары после удаления:', basket.getItems());
 
 basket.clear();
