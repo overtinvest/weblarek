@@ -5,8 +5,8 @@ export interface IApi {
     post<T extends object>(uri: string, data: object, method?: ApiPostMethods): Promise<T>;
 }
 
-/* Вид оплаты заказа. Пустая строка означает, что способ оплаты ещё не выбран. */
-export type TPayment = 'card' | 'cash' | '';
+/* Доступные виды оплаты заказа. */
+export type TPayment = 'card' | 'cash';
 
 /* Товар интернет-магазина. price === null означает, что товар не продаётся. */
 export interface IProduct {

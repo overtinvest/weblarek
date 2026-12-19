@@ -11,7 +11,8 @@ const ADDRESS_ERROR = 'Укажите адрес доставки';
  * оформлении заказа. Отвечает только за хранение данных.
  */
 export class Buyer {
-    private payment: TPayment = '';
+    /* '' — способ оплаты ещё не выбран; проверяется методом validate(). */
+    private payment: TPayment | '' = '';
     private email: string = '';
     private phone: string = '';
     private address: string = '';
@@ -36,11 +37,13 @@ export class Buyer {
     }
 
     /**
-     * Возвращает все данные покупателя.
+     * Возвращает все данные покупателя. Если способ оплаты ещё не выбран,
+     * payment содержит '' — до оформления заказа это состояние
+     * перехватывается методом validate().
      */
     getData(): IBuyer {
         return {
-            payment: this.payment,
+            payment: this.payment as TPayment,
             email: this.email,
             phone: this.phone,
             address: this.address,
