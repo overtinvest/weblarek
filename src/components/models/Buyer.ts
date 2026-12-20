@@ -1,4 +1,4 @@
-import type { IBuyer, TPayment } from '../../types';
+import type { IBuyer, TBuyerErrors, TPayment } from '../../types';
 
 /* Тексты ошибок валидации данных покупателя. */
 const PAYMENT_ERROR = 'Не выбран вид оплаты';
@@ -11,8 +11,8 @@ const ADDRESS_ERROR = 'Укажите адрес доставки';
  * оформлении заказа. Отвечает только за хранение данных.
  */
 export class Buyer {
-    /* '' — способ оплаты ещё не выбран; проверяется методом validate(). */
-    private payment: TPayment | '' = '';
+    /* null — способ оплаты ещё не выбран; проверяется методом validate(). */
+    private payment: TPayment | null = null;
     private email: string = '';
     private phone: string = '';
     private address: string = '';
@@ -38,12 +38,12 @@ export class Buyer {
 
     /**
      * Возвращает все данные покупателя. Если способ оплаты ещё не выбран,
-     * payment содержит '' — до оформления заказа это состояние
+     * payment содержит null — до оформления заказа это состояние
      * перехватывается методом validate().
      */
     getData(): IBuyer {
         return {
-            payment: this.payment as TPayment,
+            payment: this.payment,
             email: this.email,
             phone: this.phone,
             address: this.address,
@@ -54,29 +54,30 @@ export class Buyer {
      * Очищает данные покупателя.
      */
     clear(): void {
-        this.payment = '';
+        this.payment = null;
         this.email = '';
         this.phone = '';
         this.address = '';
     }
 
     /**
-     * Валидирует данные покупателя: поле валидно, если оно не пустое.
-     * Возвращает объект, в котором ключ — имя невалидного поля,
-     * значение — текст ошибки. Валидные поля в объект не попадают.
+     * Валидирует данные покупателя: поле валидно, если оно не пустое
+     * (строка из одних пробелов считается пустой). Возвращает объект,
+     * в котором ключ — имя невалидного поля, значение — текст ошибки.
+     * Валидные поля в объект не попадают.
      */
-    validate(): Partial<Record<keyof IBuyer, string>> {
-        const errors: Partial<Record<keyof IBuyer, string>> = {};
+    validate(): TBuyerErrors {
+        const errors: TBuyerErrors = {};
         if (!this.payment) {
             errors.payment = PAYMENT_ERROR;
         }
-        if (!this.email) {
+        if (!this.email.trim()) {
             errors.email = EMAIL_ERROR;
         }
-        if (!this.phone) {
+        if (!this.phone.trim()) {
             errors.phone = PHONE_ERROR;
         }
-        if (!this.address) {
+        if (!this.address.trim()) {
             errors.address = ADDRESS_ERROR;
         }
         return errors;

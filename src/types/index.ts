@@ -18,13 +18,17 @@ export interface IProduct {
     price: number | null;
 }
 
-/* Данные покупателя, вводимые при оформлении заказа. */
+/* Данные покупателя, вводимые при оформлении заказа.
+   payment === null означает, что способ оплаты ещё не выбран. */
 export interface IBuyer {
-    payment: TPayment;
+    payment: TPayment | null;
     email: string;
     phone: string;
     address: string;
 }
+
+/* Ошибки валидации данных покупателя: имя поля -> текст ошибки. */
+export type TBuyerErrors = Partial<Record<keyof IBuyer, string>>;
 
 /* Данные заказа, отправляемые на сервер при оформлении покупки. */
 export interface IOrder extends IBuyer {

@@ -19,6 +19,6 @@ export class AppApi {
      * Отправляет на сервер данные заказа и возвращает подтверждение покупки.
      */
     postOrder(order: IOrder): Promise<IOrderResult> {
-        return this.api.post<IOrderResult>('/order', order);
+        return this.api.post<IOrderResult>('/order/', order);
     }
 }

@@ -13,12 +13,18 @@ const testEmail = 'test@test.ru';
 const testPhone = '+71234567890';
 const testAddress = 'Москва, Тверская 1';
 
-/* Проверка модели каталога товаров */
-
 // Товары для проверок моделей (порядок задан в apiProducts)
 const [hourProduct, hexProduct, timerProduct, frameworkProduct] = apiProducts.items;
 
+/* Экземпляры моделей и классов работы с сервером */
+
 const productsModel = new Products();
+const basket = new Basket();
+const buyer = new Buyer();
+const api = new Api(API_URL);
+const larekApi = new AppApi(api);
+
+/* Проверка модели каталога товаров */
 
 productsModel.setItems(apiProducts.items);
 console.log('Модель каталога: массив товаров:', productsModel.getItems());
@@ -32,8 +38,6 @@ productsModel.setSelected(hourProduct);
 console.log('Модель каталога: выбранный товар:', productsModel.getSelected());
 
 /* Проверка модели корзины */
-
-const basket = new Basket();
 
 basket.add(hourProduct);
 basket.add(hexProduct);
@@ -64,8 +68,6 @@ console.log('Модель корзины: товары после очистки
 
 /* Проверка модели покупателя */
 
-const buyer = new Buyer();
-
 buyer.save({ payment: 'card', address: testAddress });
 console.log(
     'Модель покупателя: данные после частичного сохранения:',
@@ -87,9 +89,6 @@ console.log(
 );
 
 /* Подключение к серверу: получение каталога и сохранение в модель */
-
-const api = new Api(API_URL);
-const larekApi = new AppApi(api);
 
 larekApi
     .getProducts()
